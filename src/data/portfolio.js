@@ -186,7 +186,7 @@ export const portfolioData = {
   publications: [
     {
       title:
-        "Motion as a Sensing Modality for Metric Scale in Monocular Visual-Inertial Odometry",
+        "Quantifying Motion Excitation for Metric Scale Observability in Monocular Visual-Inertial Odometry",
       year: "2026",
       type: "arXiv",
       link: "https://arxiv.org/abs/2603.26740",
