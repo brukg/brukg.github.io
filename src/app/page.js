@@ -516,6 +516,9 @@ function Education() {
                 <p className="text-[var(--accent)] text-sm">{edu.specialization}</p>
               )}
               <p className="text-[var(--text-secondary)] text-sm">{edu.institution}</p>
+              {edu.gpa && (
+                <p className="font-mono text-sm text-[var(--text-tertiary)] mt-1">CGPA {edu.gpa}</p>
+              )}
               {edu.thesis && (
                 <p className="text-[var(--text-secondary)] text-sm mt-2">
                   <span className="text-[var(--text-tertiary)]">Thesis:</span> {edu.thesis}

@@ -39,9 +39,14 @@ export const portfolioData = {
         "MPPI",
         "MPC",
         "Pure Pursuit",
+        "PID",
+        "Dijkstra",
+        "Theta*",
+        "cuRobo",
       ],
       "ML & Vision": ["OWL-ViT", "YOLO", "SAM", "CNNs", "TensorRT"],
       Simulation: ["Isaac Sim", "Isaac Lab", "Gazebo", "PyBullet"],
+      "Design & Tools": ["Fusion 360", "Blender (Phobos)", "MATLAB", "Simulink"],
       Hardware: [
         "NVIDIA Jetson (Xavier, Orin)",
         "LiDAR",
@@ -56,7 +61,7 @@ export const portfolioData = {
 
   experience: [
     {
-      title: "Advanced Navigation Engineer",
+      title: "AI and Robotics Engineer",
       company: "Neura Robotics",
       location: "Germany",
       period: "June 2025 – Present",
@@ -76,22 +81,24 @@ export const portfolioData = {
         "Developed multi-sensor fusion strategy combining stereo vision, IMUs, and GPS",
         "Configured NVIDIA Jetson platforms (XAVIER and ORIN) for efficient on-device AI processing",
         "Applied optimization tools (GTSAM, g2o) for real-time mapping and localization",
+        "Boosted performance across varied and unpredictable terrains, improving operational reliability and safety",
       ],
     },
     {
-      title: "Robotics Engineer - Autonomy",
+      title: "Robotics Engineer - Autonomy Engineer",
       company: "TAVIL IND, S.A.U.",
       location: "Girona, Spain",
       period: "Feb 2023 – Sep 2023",
       highlights: [
         "Developed comprehensive autonomy solutions for industrial AMRs (forklifts)",
-        "Integrated LiDAR, IMU, odometry, and stereo vision for robust perception systems",
+        "Integrated LiDAR, IMU, and odometry for robust perception systems tailored for industrial forklifts",
         "Implemented DWA and MPPI control strategies for real-time path planning",
         "Engineered CANopen communication protocols for reliable system integration",
+        "Collaborated with cross-functional teams to scale up robotic system deployments",
       ],
     },
     {
-      title: "Robotics Engineer - Localization",
+      title: "Robotics Engineer - Sensor Fusion",
       company: "Romb Technologies",
       location: "Zagreb, Croatia",
       period: "Jul 2022 – Oct 2022",
@@ -101,17 +108,17 @@ export const portfolioData = {
         "Enabled implementation of precise control algorithms reducing jerk in forklift operations",
       ],
     },
-    // {
-    //   title: "Summer Internship - AI Task Planning",
-    //   company: "ViCOROB - University of Girona",
-    //   location: "Girona, Spain",
-    //   period: "Jun 2022 – Aug 2022",
-    //   highlights: [
-    //     "Developed AI-driven task planning algorithms using PDDL and Behaviour Trees",
-    //     "Worked on Girona 500 AUV with dual robotic arms for underwater inspection",
-    //     "Enhanced AUV's ability to perform complex inspection tasks autonomously"
-    //   ]
-    // },
+    {
+      title: "Internship - Task Planning",
+      company: "Girona Underwater Robotics Lab (CIRS)",
+      location: "Girona, Spain",
+      period: "Jun 2022 – Aug 2022",
+      highlights: [
+        "Developed AI-driven task planning algorithms using PDDL and Behaviour Trees for an underwater robot with dual robotic arms",
+        "Targeted precise underwater metal inspection tasks",
+        "Enhanced the AUV's ability to perform complex inspection tasks autonomously, contributing to safer underwater surveys",
+      ],
+    },
     {
       title: "CEO & Founder",
       company: "Signal Technologies",
@@ -132,7 +139,7 @@ export const portfolioData = {
       ],
     },
     {
-      title: "Assistant Lecturer",
+      title: "Computer Science Lecturer",
       company: "Mekelle University",
       location: "Mekelle, Ethiopia",
       period: "Jul 2017 – Jun 2021",
@@ -148,6 +155,7 @@ export const portfolioData = {
       degree: "M.Sc. Intelligent Field Robotic Systems",
       specialization: "Multi-Robot Systems and Aerial Robotics",
       institution: "University of Girona & University of Zagreb (IFRoS)",
+      gpa: "8.86/10",
       thesis: "Multi Object Tracking for Predictive Collision Avoidance",
       coursework: [
         "Computer Vision",
@@ -162,6 +170,7 @@ export const portfolioData = {
     {
       degree: "B.Sc. Computer Science and Engineering",
       institution: "Mekelle Institute of Technology - Mekelle University",
+      gpa: "3.93/4.0",
       coursework: [
         "Embedded Systems",
         "C/C++",
@@ -202,13 +211,14 @@ export const portfolioData = {
       title:
         "Forecast-Driven MPC for Decentralized Multi-Robot Collision Avoidance",
       venue:
-        "International Conference on Intelligent Robotics and Control Engineering (IRCE)",
-      year: "2023",
+        "2025 IEEE International Conference on Intelligent Robotics and Control Engineering (IRCE)",
+      year: "2025",
       type: "Conference",
       link: "https://ieeexplore.ieee.org/abstract/document/11203067",
     },
     {
       title: "Multi Object Tracking for Predictive Collision Avoidance",
+      venue: "Preprint (CIS-RAM Accepted)",
       year: "2023",
       type: "arXiv",
       link: "https://arxiv.org/abs/2307.02161",
@@ -260,11 +270,31 @@ export const portfolioData = {
       type: "Research",
     },
     {
+      title: "Mobile Robot with Adaptive Manipulation",
+      description:
+        "Adaptive motion planning for a mobile manipulator picking objects from the ground using a RealSense stereo camera, integrating manipulation, SLAM, and task planning.",
+      tags: ["Manipulation", "SLAM", "Task Planning", "RealSense"],
+      type: "Research",
+    },
+    {
+      title: "Fixed Wing UAV",
+      description:
+        "Autonomous control system for a fixed-wing UAV with waypoint navigation, automatic takeoff, and landing using GPS and inertial navigation.",
+      tags: ["UAV", "GPS/INS", "Autonomous Flight"],
+      type: "Research",
+    },
+    {
       title: "Autonomous Humanoid Soccer Robot",
       description:
         "Designed humanoid robot for RoboCup with locomotion, ball detection, and strategic decision-making algorithms.",
       tags: ["Humanoid", "Computer Vision", "Motion Planning"],
       type: "Competition",
+    },
+    {
+      title: "Meninet Platform",
+      description: "Platform-as-a-Service built with Node.js, Express, and MongoDB.",
+      tags: ["PaaS", "Node.js", "Express", "MongoDB"],
+      type: "Professional",
     },
   ],
 
