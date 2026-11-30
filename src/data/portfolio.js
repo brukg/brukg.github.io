@@ -186,15 +186,6 @@ export const portfolioData = {
   publications: [
     {
       title:
-        "VQA-driven Event Maps for Assistive Navigation for People with Low Vision in Urban Environments",
-      venue:
-        "2025 IEEE International Conference on Robotics and Automation (ICRA)",
-      year: "2025",
-      type: "Conference",
-      link: "https://ieeexplore.ieee.org/document/11128754",
-    },
-    {
-      title:
         "Motion as a Sensing Modality for Metric Scale in Monocular Visual-Inertial Odometry",
       year: "2026",
       type: "arXiv",
@@ -214,14 +205,25 @@ export const portfolioData = {
         "2025 IEEE International Conference on Intelligent Robotics and Control Engineering (IRCE)",
       year: "2025",
       type: "Conference",
-      link: "https://ieeexplore.ieee.org/abstract/document/11203067",
+      link: "https://ieeexplore.ieee.org/document/11203067",
     },
     {
-      title: "Multi Object Tracking for Predictive Collision Avoidance",
-      venue: "Preprint (CIS-RAM Accepted)",
-      year: "2023",
-      type: "arXiv",
-      link: "https://arxiv.org/abs/2307.02161",
+      title:
+        "VQA-driven Event Maps for Assistive Navigation for People with Low Vision in Urban Environments",
+      venue:
+        "2025 IEEE International Conference on Robotics and Automation (ICRA)",
+      year: "2025",
+      type: "Conference",
+      link: "https://ieeexplore.ieee.org/abstract/document/11128754/",
+    },
+    {
+      title:
+        "Predictive Collision Avoidance Via Probabilistic Multi-Object Tracking in Dynamic Environments",
+      venue:
+        "2026 IEEE International Conference on Cybernetics and Intelligent Systems / Robotics, Automation and Mechatronics (CIS-RAM)",
+      year: "2026",
+      type: "Conference",
+      link: "https://ieeexplore.ieee.org/abstract/document/11667923/",
     },
   ],
 
