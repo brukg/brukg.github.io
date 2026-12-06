@@ -8,6 +8,7 @@ export const portfolioData = {
     location: "Germany",
     linkedin: "https://linkedin.com/in/bruk-g",
     github: "https://github.com/brukg",
+    x: "https://x.com/bruk_phi",
     summary:
       "Experienced Robotics Engineer specializing in autonomous navigation, SLAM, and Vision-Language-Action models for humanoid and mobile robots. Strong background in ROS2, sensor fusion, and real-time systems with publications at ICRA and IRCE conferences.",
   },
