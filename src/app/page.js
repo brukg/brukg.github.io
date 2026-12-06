@@ -54,7 +54,7 @@ const Icons = {
 };
 
 // Video Embed Component (click-to-load for performance)
-function VideoEmbed({ videoUrl }) {
+function VideoEmbed({ videoUrl, poster, aspect = 'landscape', title = 'Video demo' }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const getVideoInfo = (url) => {
@@ -67,29 +67,35 @@ function VideoEmbed({ videoUrl }) {
     const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
     if (vimeoMatch) return { platform: 'vimeo', id: vimeoMatch[1] };
 
+    const driveMatch = url.match(
+      /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([a-zA-Z0-9_-]{10,})/
+    );
+    if (driveMatch) return { platform: 'gdrive', id: driveMatch[1] };
+
     return null;
   };
 
   const video = getVideoInfo(videoUrl);
   if (!video) return null;
 
-  const embedUrl = video.platform === 'youtube'
-    ? `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`
-    : `https://player.vimeo.com/video/${video.id}?autoplay=1`;
+  const embedUrls = {
+    youtube: `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`,
+    vimeo: `https://player.vimeo.com/video/${video.id}?autoplay=1`,
+    gdrive: `https://drive.google.com/file/d/${video.id}/preview`,
+  };
+  const embedUrl = embedUrls[video.platform];
 
-  const thumbnailUrl = video.platform === 'youtube'
-    ? `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`
-    : null;
+  const aspectClass = aspect === 'portrait' ? 'aspect-[9/16]' : 'aspect-video';
 
   if (isPlaying) {
     return (
-      <div className="aspect-video relative rounded-md overflow-hidden">
+      <div className={`${aspectClass} relative rounded-md overflow-hidden`}>
         <iframe
           src={embedUrl}
           className="absolute inset-0 w-full h-full"
           allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
           allowFullScreen
-          title="Video demo"
+          title={title}
         />
       </div>
     );
@@ -97,14 +103,23 @@ function VideoEmbed({ videoUrl }) {
 
   return (
     <div
-      className="aspect-video relative rounded-md overflow-hidden cursor-pointer group/video bg-[var(--bg-inner)]"
+      className={`${aspectClass} relative rounded-md overflow-hidden cursor-pointer group/video bg-[var(--bg-inner)]`}
       onClick={() => setIsPlaying(true)}
     >
-      {thumbnailUrl ? (
+      {poster ? (
+        <img
+          src={poster}
+          alt={title}
+          className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+      ) : video.platform === 'youtube' ? (
         <img
           src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
-          onError={(e) => { e.target.src = thumbnailUrl; }}
-          alt="Video thumbnail"
+          onError={(e) => {
+            e.target.src = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+          }}
+          alt={title}
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
         />
@@ -309,6 +324,51 @@ function Experience() {
 function Projects() {
   const { projects, demos } = portfolioData;
 
+  const activeDemos = (demos || []).filter(
+    (d) => d.videoUrl && !d.videoUrl.includes('REPLACE_WITH_')
+  );
+  const landscapeDemos = activeDemos.filter((d) => d.aspect !== 'portrait');
+  const portraitDemos = activeDemos.filter((d) => d.aspect === 'portrait');
+
+  const renderDemoCard = (demo, index) => (
+    <div
+      key={demo.title || index}
+      className="bg-[var(--bg-card)] border border-[var(--border)] rounded-lg p-6 card-hover flex flex-col"
+    >
+      <VideoEmbed
+        videoUrl={demo.videoUrl}
+        poster={demo.poster}
+        aspect={demo.aspect}
+        title={demo.title}
+      />
+      {demo.category && (
+        <div className="mt-4">
+          <span className="px-3 py-1 text-xs font-mono bg-[var(--accent-dim)] text-[var(--accent)] rounded">
+            {demo.category}
+          </span>
+        </div>
+      )}
+      <h3 className={`text-lg font-semibold text-[var(--text-primary)] ${demo.category ? 'mt-3' : 'mt-4'} mb-2`}>
+        {demo.title}
+      </h3>
+      <p className="text-[var(--text-secondary)] text-sm mb-4 leading-relaxed">
+        {demo.description}
+      </p>
+      {demo.tags && (
+        <div className="flex flex-wrap gap-2 mt-auto">
+          {demo.tags.map((tag, i) => (
+            <span
+              key={i}
+              className="px-2 py-1 text-xs font-mono text-[var(--text-tertiary)] bg-[var(--bg-inner)] rounded"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <section id="projects" className="py-20">
       <div className="max-w-6xl mx-auto px-6">
@@ -347,7 +407,12 @@ function Projects() {
               </p>
               {project.videoUrl && (
                 <div className="mb-4">
-                  <VideoEmbed videoUrl={project.videoUrl} />
+                  <VideoEmbed
+                    videoUrl={project.videoUrl}
+                    poster={project.poster}
+                    aspect={project.aspect}
+                    title={project.title}
+                  />
                 </div>
               )}
               <div className="flex flex-wrap gap-2">
@@ -364,41 +429,24 @@ function Projects() {
           ))}
         </div>
 
-        {demos && demos.length > 0 && (
+        {activeDemos.length > 0 && (
           <>
             <h3 className="text-xl font-semibold text-[var(--text-primary)] mt-16 mb-8 flex items-center gap-4">
               Featured Demos
               <div className="flex-1 h-px bg-[var(--border)] ml-4" />
             </h3>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              {demos.map((demo, index) => (
-                <div
-                  key={index}
-                  className="bg-[var(--bg-card)] border border-[var(--border)] rounded-lg p-6 card-hover"
-                >
-                  <VideoEmbed videoUrl={demo.videoUrl} />
-                  <h3 className="text-lg font-semibold text-[var(--text-primary)] mt-4 mb-2">
-                    {demo.title}
-                  </h3>
-                  <p className="text-[var(--text-secondary)] text-sm mb-4 leading-relaxed">
-                    {demo.description}
-                  </p>
-                  {demo.tags && (
-                    <div className="flex flex-wrap gap-2">
-                      {demo.tags.map((tag, i) => (
-                        <span
-                          key={i}
-                          className="px-2 py-1 text-xs font-mono text-[var(--text-tertiary)] bg-[var(--bg-inner)] rounded"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+            {landscapeDemos.length > 0 && (
+              <div className="grid md:grid-cols-2 gap-6">
+                {landscapeDemos.map((demo, index) => renderDemoCard(demo, index))}
+              </div>
+            )}
+
+            {portraitDemos.length > 0 && (
+              <div className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6${landscapeDemos.length > 0 ? ' mt-6' : ''}`}>
+                {portraitDemos.map((demo, index) => renderDemoCard(demo, index))}
+              </div>
+            )}
           </>
         )}
       </div>

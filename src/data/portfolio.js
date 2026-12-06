@@ -186,26 +186,12 @@ export const portfolioData = {
   publications: [
     {
       title:
-        "Quantifying Motion Excitation for Metric Scale Observability in Monocular Visual-Inertial Odometry",
-      year: "2026",
-      type: "arXiv",
-      link: "https://arxiv.org/abs/2603.26740",
-    },
-    {
-      title:
-        "OPTED: Open Preprocessed Trachoma Eye Dataset Using Zero-Shot SAM 3 Segmentation",
-      year: "2026",
-      type: "arXiv",
-      link: "https://arxiv.org/abs/2603.06885",
-    },
-    {
-      title:
-        "Forecast-Driven MPC for Decentralized Multi-Robot Collision Avoidance",
+        "Predictive Collision Avoidance Via Probabilistic Multi-Object Tracking in Dynamic Environments",
       venue:
-        "2025 IEEE International Conference on Intelligent Robotics and Control Engineering (IRCE)",
-      year: "2025",
+        "2026 IEEE International Conference on Cybernetics and Intelligent Systems / Robotics, Automation and Mechatronics (CIS-RAM)",
+      year: "2026",
       type: "Conference",
-      link: "https://ieeexplore.ieee.org/document/11203067",
+      link: "https://ieeexplore.ieee.org/abstract/document/11667923/",
     },
     {
       title:
@@ -218,12 +204,26 @@ export const portfolioData = {
     },
     {
       title:
-        "Predictive Collision Avoidance Via Probabilistic Multi-Object Tracking in Dynamic Environments",
+        "Forecast-Driven MPC for Decentralized Multi-Robot Collision Avoidance",
       venue:
-        "2026 IEEE International Conference on Cybernetics and Intelligent Systems / Robotics, Automation and Mechatronics (CIS-RAM)",
-      year: "2026",
+        "2025 IEEE International Conference on Intelligent Robotics and Control Engineering (IRCE)",
+      year: "2025",
       type: "Conference",
-      link: "https://ieeexplore.ieee.org/abstract/document/11667923/",
+      link: "https://ieeexplore.ieee.org/document/11203067",
+    },
+    {
+      title:
+        "Quantifying Motion Excitation for Metric Scale Observability in Monocular Visual-Inertial Odometry",
+      year: "2026",
+      type: "arXiv",
+      link: "https://arxiv.org/abs/2603.26740",
+    },
+    {
+      title:
+        "OPTED: Open Preprocessed Trachoma Eye Dataset Using Zero-Shot SAM 3 Segmentation",
+      year: "2026",
+      type: "arXiv",
+      link: "https://arxiv.org/abs/2603.06885",
     },
   ],
 
@@ -301,17 +301,108 @@ export const portfolioData = {
   ],
 
   demos: [
-    // {
-    //   title: "VLA Model: Bimanual Pick and Place",
-    //   description: "End-to-end demonstration of a Vision-Language-Action model performing bimanual manipulation tasks on the MIPA platform.",
-    //   videoUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID",
-    //   tags: ["VLA", "Isaac Lab", "Gr00t"]
-    // },
-    // {
-    //   title: "Multi-Robot Collision Avoidance",
-    //   description: "Real-time multi-object tracking with predictive collision avoidance using 2D LiDAR in an industrial setting.",
-    //   videoUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID",
-    //   tags: ["LiDAR", "Tracking", "MPC"]
-    // }
+    // --- Landscape (16:9) ---
+    {
+      title: "Meta Quest 3 VR/MR Teleoperation",
+      description:
+        "Real-time whole-arm and dexterous finger teleoperation of the 4NE-1 humanoid robot using Meta Quest 3 hand tracking on real hardware.",
+      category: "Real Hardware",
+      aspect: "landscape",
+      poster: "/demos/thumbs/quest3-teleop-real.jpg",
+      videoUrl: "https://drive.google.com/file/d/1xCznhCb9NP6umb5hj9WIT155mqKblPl9/preview",
+      tags: ["4NE-1", "Meta Quest 3", "Teleoperation", "Dexterous Hands"],
+    },
+    {
+      title: "Multi-Robot Humanoid Locomotion (Isaac Lab)",
+      description:
+        "Massively parallel reinforcement learning locomotion policy rollout across dozens of simulated 4NE-1 humanoids in NVIDIA Isaac Lab.",
+      category: "Simulation",
+      aspect: "landscape",
+      poster: "/demos/thumbs/isaac-lab-locomotion-sim.jpg",
+      videoUrl: "https://drive.google.com/file/d/1pBQR1h1KVJH74D6CjXw2GNtPQYQS5dMn/preview",
+      tags: ["Isaac Lab", "RL", "Locomotion", "4NE-1"],
+    },
+    {
+      title: "4NE-1 Manipulation Policy Rollout (Isaac Sim)",
+      description:
+        "Simulated policy rollout for single-arm picking and placing of an industrial part into a bin in NVIDIA Isaac Sim.",
+      category: "Simulation",
+      aspect: "landscape",
+      poster: "/demos/thumbs/isaac-sim-manipulation-sim.jpg",
+      videoUrl: "https://drive.google.com/file/d/1iMLnrexmHBsA4rDmF4C2uDUs7pK_yVLM/preview",
+      tags: ["Isaac Sim", "Manipulation", "Policy Rollout", "4NE-1"],
+    },
+    {
+      title: "MIPA Mobile Manipulator Pick & Place (Isaac Sim)",
+      description:
+        "Simulated manipulation rollout on the MIPA mobile bimanual platform grasping and placing an object into a transport tray.",
+      category: "Simulation",
+      aspect: "landscape",
+      poster: "/demos/thumbs/isaac-sim-placement-sim.jpg",
+      videoUrl: "https://drive.google.com/file/d/1lhRK-mVaL5Xy0tAL0QGO2n55JEsatDPx/preview",
+      tags: ["Isaac Sim", "MIPA", "Mobile Manipulation"],
+    },
+    {
+      title: "4NE-1 Bimanual Sequential Manipulation (Isaac Sim)",
+      description:
+        "True two-arm sequential manipulation in Isaac Sim: the left arm places a cylinder into a bin while the right arm transfers a cup onto a target pad.",
+      category: "Simulation",
+      aspect: "landscape",
+      poster: "/demos/thumbs/isaac-sim-bimanual-sim.jpg",
+      videoUrl: "https://drive.google.com/file/d/1bI2I31H7IQVNOaYWtBvRuNmFjSuibqNQ/preview",
+      tags: ["Isaac Sim", "Bimanual", "4NE-1", "Manipulation"],
+    },
+
+    // --- Portrait (9:16) ---
+    {
+      title: "Bimanual Mobile Shelf Pick & Place",
+      description:
+        "Autonomous bimanual grasping of a parcel from a shelf, mobile base transfer across the workspace, and coordinated placement onto a cabinet.",
+      category: "Real Hardware",
+      aspect: "portrait",
+      poster: "/demos/thumbs/bimanual-shelf-pickplace-real.jpg",
+      videoUrl: "https://drive.google.com/file/d/1HAHtLRJ32gkfWg3JPpGBDvOAKnxZvPF9/preview",
+      tags: ["Bimanual", "Mobile Manipulation", "Real Hardware"],
+    },
+    {
+      title: "Mobile Bimanual Appliance Door Closing",
+      description:
+        "Real-hardware mobile manipulator reaching out to smoothly close an open dishwasher door and retracting cleanly.",
+      category: "Real Hardware",
+      aspect: "portrait",
+      poster: "/demos/thumbs/bimanual-door-close-real.jpg",
+      videoUrl: "https://drive.google.com/file/d/1ZbJrmveHw3KTspssBCFOTNom12IAlekE/preview",
+      tags: ["Mobile Manipulation", "Contact-Rich", "Real Hardware"],
+    },
+    {
+      title: "4NE-1 Autonomous Pick, Place & Bin Transport",
+      description:
+        "End-to-end autonomous pipeline on 4NE-1: picking a metal pipe into a bin, grasping the loaded bin, and navigating back to the storage shelf.",
+      category: "Real Hardware",
+      aspect: "portrait",
+      poster: "/demos/thumbs/4ne1-pick-place-real.jpg",
+      videoUrl: "https://drive.google.com/file/d/1pSVAJKZV6o6FesPtJnk5QPOt7E6C_Nd6/preview",
+      tags: ["4NE-1", "VLA", "Autonomous Pick & Place", "Navigation"],
+    },
+    {
+      title: "Autonomous Mobile Manipulation Navigation",
+      description:
+        "Omnidirectional mobile manipulation base transporting a payload across an industrial warehouse environment.",
+      category: "Real Hardware",
+      aspect: "portrait",
+      poster: "/demos/thumbs/4ne1-navigation-real.jpg",
+      videoUrl: "https://drive.google.com/file/d/1BktMgVYdnbqOMuJ1-emu9yXhOhrQiG9v/preview",
+      tags: ["Navigation", "Mobile Base", "Real Hardware"],
+    },
+    {
+      title: "Humanoid Teleoperation & VLA Data Collection",
+      description:
+        "Live operator teleoperation of a humanoid in a gantry paired with multi-camera feeds and digital-twin visualization for VLA training data collection.",
+      category: "Real Hardware",
+      aspect: "portrait",
+      poster: "/demos/thumbs/teleop-data-collection-real.jpg",
+      videoUrl: "https://drive.google.com/file/d/1urA1dmhssz8k5vLvLGPrAmY0a7bhJcEw/preview",
+      tags: ["Teleoperation", "VLA", "Data Collection", "Digital Twin"],
+    },
   ],
 };
